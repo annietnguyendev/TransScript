@@ -1,4 +1,4 @@
-# anysub
+# TransScript
 
 **Burned-in subtitles for any video, in Vietnamese (or English, or any language), for free.**
 
