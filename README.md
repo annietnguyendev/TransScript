@@ -26,29 +26,9 @@ flowchart TD
     F --> G["5. finish: burn subtitles"]
 ```
 
-### Offline: everything on your computer (`--qwen`)
+### Offline option (`--qwen`)
 
-No chatbot, no internet needed after the video is downloaded. A free local AI (Qwen, run by [Ollama](https://ollama.com)) translates on your own computer instead. It's slower and makes more mistakes than the chatbots, and it needs a 9 GB download and 16 GB of RAM or more.
-
-```mermaid
-flowchart TD
-    A["1. Get the video"] --> B{"Chinese subs<br/>on screen?"}
-    B -- yes --> C["2. OCR + Whisper"]
-    B -- no --> D["2. Whisper only"]
-    C --> E["3. Time lines to speech"]
-    D --> E
-    E --> F["4. Qwen translates<br/>and checks itself"]
-    F -- "--skip-polish" --> G["5. finish: burn subtitles"]
-    F -. "optional" .-> H["You: chatbot polishes"]
-    H -.-> G
-```
-
-```bash
-brew install ollama && brew services start ollama && ollama pull qwen2.5:14b   # once
-python3 anysub.py "https://www.youtube.com/watch?v=..." --show "My Show" --qwen --skip-polish   # no chatbot step
-```
-
-Leave out `--skip-polish` to stop at YOUR TURN anyway: the chatbot then fixes Qwen's lines instead of starting from nothing. Any other Ollama model works too: set `"model"` in the show's profile.
+A free local AI (Qwen, run by [Ollama](https://ollama.com)) can translate on your computer instead, with no chatbot. It's slower, makes more mistakes, and needs a 9 GB download and 16 GB of RAM. See [Offline with Qwen](docs/GUIDE.md#offline-with-qwen).
 
 ### Good to know
 
@@ -67,7 +47,7 @@ python3 -m pip install --user --break-system-packages \
   "yt-dlp[default,curl-cffi]" ocrmac mlx-whisper requests pypinyin rapidocr_onnxruntime
 ```
 
-Then download this repository (green **Code** button → **Download ZIP**), unzip it, rename the folder to `subtitles`, move it to Downloads, and open Terminal there (`cd ~/Downloads/subtitles`).
+Then download this repository (green **Code** button → **Download ZIP**), unzip it, rename the folder to `subtitles`, move it to Downloads, and open Terminal there (`cd ~/Downloads/subtitles`). Keep the four `.py` files together in that folder.
 
 **Windows:** see [Windows and Linux](docs/GUIDE.md#windows-and-linux) in the full guide, or the short Vietnamese guide `docs/Hướng dẫn làm phụ đề (Windows).pdf`. Windows support has not been tested on a real PC yet.
 
@@ -113,19 +93,6 @@ Upload only the `.srt` files, never the `.ass` file. Lines the chatbot didn't an
 | `--skip-polish` | With `--qwen`: no chatbot step, burn Qwen's version right away |
 
 Every option, the show profile, one-step-at-a-time commands and troubleshooting are in the **[full guide](docs/GUIDE.md)**.
-
-## Files
-
-| File | What it does |
-|---|---|
-| `anysub.py` | The only file you run: options, steps, burning the subtitles |
-| `source.py` | Step 1: downloads links (Bilibili, YouTube, other sites) and imports files and folders |
-| `extract.py` | Step 2: reads burned-in Chinese (OCR) and listens to the audio (Whisper) |
-| `translate.py` | Step 3: times the lines, prepares the chatbot files, reads the answers back |
-| `docs/GUIDE.md` | The full guide |
-| `docs/Hướng dẫn làm phụ đề (Windows).pdf` | Short Windows guide in Vietnamese |
-
-Keep the four `.py` files in the same folder. TransScript is the project; `anysub.py` is the command you run.
 
 ## Known limits
 
