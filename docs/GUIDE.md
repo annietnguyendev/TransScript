@@ -136,7 +136,7 @@ open ~/Subfiles/"My Show - Vietnamese Sub"/"My Show EP01 (VI sub).mp4"
 | `--mode ocr` | Always read the Chinese, skip the quick check. | |
 | `--qwen` | Qwen (Ollama) translates first on your computer. Offline, slower. Needs the optional Qwen setup in Install. | off |
 | `--no-check` | With `--qwen`: skip Qwen's check pass (about 2× faster, more mistakes). | check is on |
-| `--skip-polish` | With `--qwen`: no chatbot step, burn Qwen's version right away. | stop at YOUR TURN |
+| `--skip-polish` | No chatbot step: Qwen translates and the video is made right away. Needs the Qwen setup. | stop at YOUR TURN |
 | `--force` | Redo episodes that are already done. | |
 | `--ep 12` | Episode number for one link/file (first number for a folder). | next free number |
 | `--quality 720` | Max download height: `480`, `720`, `1080`. | `1080` |
@@ -193,7 +193,7 @@ For each part: upload the `.srt` to ChatGPT, Gemini or Claude, paste the text of
 python3 anysub.py finish 3 --show "My Show"     # puts the good answers in (only good lines) and burns
 ```
 
-- Subtitles without an answer keep their current text; answers that look wrong are skipped and listed.
+- Every line needs an answer. Lines the chatbot didn't answer stay in the original language (such as Japanese or Chinese); answers that look wrong are skipped and listed.
 - By default the chatbot translates everything, from what was said and the Chinese.
 - To have Qwen translate first on your computer, add `--qwen`. No chatbot at all: `--qwen --skip-polish`. Both need the optional Qwen setup in Install.
 - **Weak computer (8 GB RAM):** works as is. If Whisper is slow, use a smaller one: `SUBFILES_WHISPER=small`.

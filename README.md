@@ -6,8 +6,8 @@ Give TransScript a Bilibili or YouTube link, a link from almost any video site, 
 
 - **Free.** No paid API and no API keys. The free plan of any of those chatbots is enough.
 - **Runs on your computer.** Downloading, listening, reading and burning all happen locally.
-- **Light.** No local AI model to install, so laptops with 8 GB of RAM work.
-- **Fast.** A 24-minute video with no Chinese on screen was ready for translating in about a minute on a MacBook Pro (Apple chip).
+- **Light.** No local AI model to install, so it should run on laptops with 8 GB of RAM (not tested yet).
+- **Fast.** A 24-minute video with no Chinese on screen was ready for translating in about a minute on a MacBook Pro (Apple chip), after the first run downloaded the speech model. Videos with Chinese on screen take longer.
 
 > **For personal viewing only.** Respect each site's terms and the rights of the people who made the video. Don't redistribute the output videos.
 
@@ -35,7 +35,7 @@ A free local AI (Qwen, run by [Ollama](https://ollama.com)) can translate on you
 - **Timing follows the voices.** Subtitles appear when people actually speak. The Chinese on screen is used only to get the meaning right.
 - **Chinese subtitles get covered.** When the video has burned-in Chinese, a navy bar hides it under your subtitles. Videos without it get plain white text and no box.
 - **Each language comes straight from the source.** Vietnamese is never translated from English, so one language's mistakes don't copy into another.
-- **Messages speak your language.** If your computer is set to Vietnamese, the Terminal messages are in Vietnamese.
+- **Messages speak your language.** If your computer is set to Vietnamese, the main Terminal messages (YOUR TURN, the chatbot steps, finish) are in Vietnamese.
 
 ## Before you start
 
@@ -145,6 +145,8 @@ In the window that opens, go to `My Show - Subtitle Files` → `Polish`. You wil
 
 If the chatbot gives you a file instead of text, download it, rename it `My Show EP01 VI answers 2.srt` (your show name and episode), and put it in the same `Polish` folder.
 
+Do every part file. If you run out of free messages, use another chatbot for the rest.
+
 Only upload the `.srt` files. Never upload a `.ass` file.
 
 **6. Finish.** Go back to Terminal. The **YOUR TURN** message shows the exact command in its step 3. Copy it and run it. It looks like this:
@@ -153,7 +155,7 @@ Only upload the `.srt` files. Never upload a `.ass` file.
 python3 anysub.py finish 1 --show "My Show"
 ```
 
-The `1` is the episode number. Lines the chatbot didn't answer keep their text. Answers that look wrong are skipped.
+The `1` is the episode number. Every line needs an answer. Lines the chatbot didn't answer stay in the original language (such as Japanese or Chinese). Answers that look wrong are skipped.
 
 **7. Watch your video:**
 
@@ -171,14 +173,14 @@ Add these at the end of the command in step 2, with a space before each.
 
 | Option | What it does |
 |---|---|
-| `--lang en` / `en,vi` | English subtitles, or both (Vietnamese is the default) |
+| `--lang en` / `en,vi` | English subtitles, or both (Vietnamese is the default; you upload a set of parts for each language) |
 | `--mode audio` | Listen only, skip looking for Chinese on screen |
 | `--cast "https://mydramalist.com/..."` | Read the show's character names once, so they're spelled right |
 | `--browser chrome` | Use your browser login (Bilibili 1080p, members-only videos) |
 | `--force` | Redo an episode that's already done |
 | `--ui vi` / `en` | Language of the Terminal messages (default: your computer's) |
 | `--qwen` | Translate on your computer first with Qwen through Ollama (optional, offline, slower) |
-| `--skip-polish` | With `--qwen`: no chatbot step, burn Qwen's version right away |
+| `--skip-polish` | No chatbot step: Qwen translates and the video is made right away. Needs the Qwen setup (see [Offline option](#offline-option---qwen)). |
 
 Every option, the show profile, one-step-at-a-time commands and troubleshooting are in the **[full guide](docs/GUIDE.md)**.
 
