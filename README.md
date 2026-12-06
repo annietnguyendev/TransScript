@@ -45,15 +45,7 @@ You need:
 - About **5 GB of free space** and an internet connection.
 - A free account on **ChatGPT** (chatgpt.com), **Gemini** (gemini.google.com) or **Claude** (claude.ai).
 
-### How to use Terminal (read this once)
-
-Terminal is a Mac app where you type commands. Every gray box below is a command.
-
-1. **Open Terminal:** press **Command (⌘) + Space**, type `Terminal`, press **Return**.
-2. **Run a command:** click the copy button on a gray box, click inside Terminal, press **⌘ + V** to paste, then press **Return**.
-3. **Wait** until the last line in Terminal ends in `%` again. Then run the next command.
-4. **Password:** when Terminal asks for a password, type your Mac login password. **Nothing shows while you type. That is normal.** Press **Return**.
-5. **Stop a command:** press **Control + C**.
+New to Terminal? Read [How to use Terminal](docs/GUIDE.md#how-to-use-terminal) first (1 minute).
 
 ## Install (one time, about 15 minutes)
 
@@ -171,16 +163,7 @@ open ~/Subfiles/"My Show - Vietnamese Sub"
 
 Double-click the video in that folder.
 
-### If something goes wrong
-
-| You see | Do this |
-|---|---|
-| `command not found: brew` | Do Install step 2 again, then close Terminal and open it again. |
-| `No module named ...` | Do Install step 4 again. |
-| `can't open file ... anysub.py` | Run `cd ~/Downloads/subtitles` first (Make subtitles step 1). |
-| `More than one show` | Add `--show "My Show"` to the end of the command. |
-| `[WAITING] … no chat-AI answers yet` | `answers.txt` is empty or not saved. Do step 5, then run the finish command again. |
-| Anything else | See [Troubleshooting](docs/GUIDE.md#troubleshooting) in the full guide. |
+Stuck? See [If something goes wrong](docs/GUIDE.md#if-something-goes-wrong).
 
 ## Handy options
 

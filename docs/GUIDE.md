@@ -28,6 +28,18 @@ Each language is made from the original Chinese/Japanese — Vietnamese is **not
 
 ---
 
+## How to use Terminal
+
+Terminal is a Mac app where you type commands. Every gray box in the README and this guide is a command.
+
+1. **Open Terminal:** press **Command (⌘) + Space**, type `Terminal`, press **Return**.
+2. **Run a command:** click the copy button on a gray box, click inside Terminal, press **⌘ + V** to paste, then press **Return**.
+3. **Wait** until the last line in Terminal ends in `%` again. Then run the next command.
+4. **Password:** when Terminal asks for a password, type your Mac login password. **Nothing shows while you type. That is normal.** Press **Return**.
+5. **Stop a command:** press **Control + C**.
+
+---
+
 ## Requirements
 
 - **macOS on Apple Silicon** (tested: MacBook Pro M5, 32 GB). Windows and Linux: see [Windows and Linux](#windows-and-linux).
@@ -433,6 +445,17 @@ python3 -m pip install --user --break-system-packages \
 - **NVIDIA GPU:** `faster-whisper` uses it automatically if CUDA 12 + cuDNN are installed. Otherwise it uses the CPU.
 
 ---
+
+## If something goes wrong
+
+| You see | Do this |
+|---|---|
+| `command not found: brew` | Do README Install step 2 again, then close Terminal and open it again. |
+| `No module named ...` | Do README Install step 4 again. |
+| `can't open file ... anysub.py` | Run `cd ~/Downloads/subtitles` first (README, Make subtitles step 1). |
+| `More than one show` | Add `--show "My Show"` to the end of the command. |
+| `[WAITING] … no chat-AI answers yet` | `answers.txt` is empty or not saved. Do README Make subtitles step 5, then run the finish command again. |
+| Anything else | See [Troubleshooting](#troubleshooting) below. |
 
 ## Troubleshooting
 
