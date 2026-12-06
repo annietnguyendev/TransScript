@@ -1,6 +1,6 @@
 # TransScript
 
-**Burned-in subtitles for any video, in Vietnamese (or English, or any language), for free.**
+**Burned-in subtitles for any video, in Vietnamese (or English, or any language), for free.** Burned-in means the subtitles are drawn onto the picture, so they show in any video player.
 
 Give TransScript a Bilibili or YouTube link, a link from almost any video site, a screen recording, or a whole folder of clips. It listens to the audio, reads any Chinese subtitles already on screen, times every line to the speech, and gets the lines ready for a free chatbot (ChatGPT, Gemini or Claude) to translate. Then it burns the finished subtitles onto the video.
 
@@ -41,7 +41,7 @@ A free local AI (Qwen, run by [Ollama](https://ollama.com)) can translate on you
 
 You need:
 
-- **A Mac with an Apple chip.** To check: click the Apple menu  (top left) → **About This Mac**. The **Chip** line should say *Apple M1*, *M2*, or newer. On Windows, see [Windows](#windows) below.
+- **A Mac with an Apple chip.** To check: click the Apple menu (the apple in the top-left corner) → **About This Mac**. The **Chip** line should say *Apple M1*, *M2*, or newer. On Windows, see [Windows](#windows) below.
 - About **5 GB of free space** and an internet connection.
 - A free account on **ChatGPT** (chatgpt.com), **Gemini** (gemini.google.com) or **Claude** (claude.ai).
 
@@ -90,7 +90,7 @@ python3 -m pip install --user --break-system-packages "yt-dlp[default,curl-cffi]
 **5. Download TransScript:**
 
 1. At the top of this page, click the green **Code** button → **Download ZIP**.
-2. Open **Finder** → **Downloads**. Double-click `TransScript-main.zip` to unzip it.
+2. Open **Finder** → **Downloads**. Double-click `TransScript-main.zip` to unzip it. (If you see a `TransScript-main` folder already, your browser unzipped it for you.)
 3. Click the new folder `TransScript-main` once, press **Return**, type `subtitles`, press **Return**. It is now named `subtitles`.
 
 **6. Check that it works:**

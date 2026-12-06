@@ -1,6 +1,6 @@
 # TransScript — full guide
 
-The short version is in the [README](../README.md). This page has every option, the show profile, Windows/Linux setup and troubleshooting. TransScript is the project; `anysub.py` is the command you run.
+The short version, with step-by-step setup for beginners, is in the [README](../README.md). This page has every option, the show profile, Windows/Linux setup and troubleshooting. TransScript is the project; `anysub.py` is the command you run.
 
 Give it **any video**: a Bilibili link, a YouTube link (or any of the ~1,800 sites yt-dlp supports), a screen recording, a clip you cut, or a whole folder of videos. It makes **Vietnamese** subtitles by default (or English, or both, or another language) and burns them onto the video. The original audio is kept.
 
@@ -41,8 +41,8 @@ Each language is made from the original Chinese/Japanese — Vietnamese is **not
 Run each line in Terminal:
 
 ```bash
-# 1. System tools
-brew install ffmpeg
+# 1. System tools (Python 3.10+ too: the Mac's built-in python3 is older)
+brew install ffmpeg python
 
 # 2. Python packages
 python3 -m pip install --user --break-system-packages \
