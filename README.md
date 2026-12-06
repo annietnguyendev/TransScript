@@ -191,6 +191,10 @@ Every option, the show profile, one-step-at-a-time commands and troubleshooting 
 - Not yet tested on a real Windows PC.
 - Sites with copy protection (Netflix and other paid streaming) can't be downloaded.
 
+## License
+
+[MIT](LICENSE). The license covers this code only, not the videos you make with it.
+
 ## Built with
 
 [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [curl_cffi](https://github.com/lexiforest/curl_cffi) · [FFmpeg](https://ffmpeg.org) · [ocrmac](https://github.com/straussmaximilian/ocrmac) · [RapidOCR](https://github.com/RapidAI/RapidOCR) · [mlx-whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper) · [faster-whisper](https://github.com/SYSTRAN/faster-whisper) · [pypinyin](https://github.com/mozillazg/python-pinyin) · optional [Ollama](https://ollama.com) + [Qwen2.5](https://github.com/QwenLM/Qwen2.5)
