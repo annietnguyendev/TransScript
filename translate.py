@@ -1,6 +1,6 @@
 """
-translate.py - step 3: turn the source subtitles into any language with the local AI (Ollama),
-then a check pass. Used by anysub.py (you don't run this file).
+translate.py - step 3: time the lines to the speech and write the chatbot files (step 4).
+With --qwen, the local AI (Ollama) translates first, then a check pass. Used by anysub.py (you don't run this file).
 
   OCR path   ("ocr"):   each line is timed to the SPEECH (Whisper word timing). The burned-in Chinese
                         shown at the same moment helps with the meaning; the audio gives names.
@@ -503,10 +503,11 @@ def apply_fixes(show, ep, lang):
 
 
 
-# ------------------------------------------------------------------ optional: polish with a free chat AI
-# python3 anysub.py polish 3     -> paste-ready pieces in "<Show> - Subtitle Files/Polish/"
-# (paste each piece into ChatGPT, Gemini or Claude; paste ALL their answers into one answers file)
-# python3 anysub.py polish-in 3  -> puts back only the good answered lines, keeps the rest, burns
+# ------------------------------------------------------------------ step 4: translate with a free chat AI
+# python3 anysub.py polish 3     -> upload-ready parts in "<Show> - Subtitle Files/Polish/"
+# (upload each part to ChatGPT, Gemini or Claude; paste ALL their answers into one answers file)
+# python3 anysub.py finish 3     -> puts back only the good answered lines, keeps the rest, burns
+#                                   ('polish-in' is the old name and still works)
 POLISH_LINES = 100     # subtitles per part: a free chatbot can answer this many in one reply
 
 

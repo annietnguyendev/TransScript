@@ -1,9 +1,9 @@
 """
-anysub.py - subtitles for any video, in any language (Vietnamese by default).
+anysub.py - TransScript: subtitles for any video, in any language (Vietnamese by default).
 This is the only file you run. The other files hold its code:
-  source.py (get the video), extract.py (OCR + Whisper), translate.py (AI translate + check).
+  source.py (get the video), extract.py (OCR + Whisper), translate.py (timing, chatbot files, optional Qwen translate + check).
 
-The 4 steps:
+The 5 steps:
   1. GET        a Bilibili / YouTube / any yt-dlp link, a video file, or a folder of videos
   2. SUBTITLES  --mode both  : read the burned-in Chinese (OCR) + listen (Whisper) for names  [default]
                 --mode audio : listen only
@@ -115,7 +115,7 @@ DEFAULT_PROFILE = {
                                # "audio": audio only. "ocr": always read the Chinese  (--mode wins)
     "check": True,             # second AI pass: checks every line against the source and fixes it
     "polish": True,            # stop before burning so you can polish with ChatGPT/Gemini/Claude, then 'finish'
-    "translator": "chatbot",   # "chatbot": the chatbot in step 5 does all the translating (fastest, no Ollama)
+    "translator": "chatbot",   # "chatbot": the chatbot in step 4 does all the translating (fastest, no Ollama)
                                # "qwen": Qwen translates on your computer first (same as --qwen)
     "whisper": "turbo",        # "turbo": fast; "large-v3": a little more accurate, much slower
     "timing": "audio",         # OCR path: "audio" = lines appear when people speak (Chinese helps the meaning)
@@ -721,7 +721,7 @@ def main():
     ap.add_argument("--ep", type=int, help="episode number for one link/file (first number for a folder)")
     ap.add_argument("--list", help="text file: one link or file path per line, optional episode number after it")
     ap.add_argument("--lang", help="subtitle language(s): vi (default), en, en,vi, ...")
-    ap.add_argument("--mode", choices=["both", "audio", "ocr"], help="both (default) or audio")
+    ap.add_argument("--mode", choices=["both", "audio", "ocr"], help="both (default), audio, or ocr")
     ap.add_argument("--no-check", action="store_true", help="skip the AI check pass")
     ap.add_argument("--skip-polish", action="store_true", help="no chat-AI step: burn Qwen's version now")
     ap.add_argument("--qwen", action="store_true",

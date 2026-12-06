@@ -1,13 +1,13 @@
 # TransScript
 
-**Burned-in subtitles for any video, in Vietnamese (or English, or any language), for free.**
+**Burned-in subtitles for any video, in Vietnamese (or English, or any language), for free.** Burned-in means the subtitles are drawn onto the picture, so they show in any video player.
 
-Give anysub a Bilibili or YouTube link, a link from almost any video site, a screen recording, or a whole folder of clips. It listens to the audio, reads any Chinese subtitles already on screen, times every line to the speech, and gets the lines ready for a free chatbot (ChatGPT, Gemini or Claude) to translate. Then it burns the finished subtitles onto the video.
+Give TransScript a Bilibili or YouTube link, a link from almost any video site, a screen recording, or a whole folder of clips. It listens to the audio, reads any Chinese subtitles already on screen, times every line to the speech, and gets the lines ready for a free chatbot (ChatGPT, Gemini or Claude) to translate. Then it burns the finished subtitles onto the video.
 
 - **Free.** No paid API and no API keys. The free plan of any of those chatbots is enough.
 - **Runs on your computer.** Downloading, listening, reading and burning all happen locally.
-- **Light.** No local AI model to install, so laptops with 8 GB of RAM work.
-- **Fast.** A 24-minute video with no Chinese on screen was ready for translating in about a minute on a MacBook Pro (Apple chip).
+- **Light.** No local AI model to install, so it should run on laptops with 8 GB of RAM (not tested yet).
+- **Fast.** A 24-minute video with no Chinese on screen was ready for translating in about a minute on a MacBook Pro (Apple chip), after the first run downloaded the speech model. Videos with Chinese on screen take longer.
 
 > **For personal viewing only.** Respect each site's terms and the rights of the people who made the video. Don't redistribute the output videos.
 
@@ -17,114 +17,172 @@ Give anysub a Bilibili or YouTube link, a link from almost any video site, a scr
 
 ```mermaid
 flowchart TD
-    A["1. Get the video<br/>link, file or folder"] --> B{"Chinese subtitles<br/>on screen?"}
-    B -- yes --> C["2a. Read + listen<br/>OCR reads the Chinese<br/>Whisper hears the voices"]
-    B -- no --> D["2b. Listen only<br/>Whisper hears the voices"]
-    C --> E["3. Time each line to the speech<br/>+ character names from MyDramaList"]
+    A["1. Get the video"] --> B{"Chinese subs<br/>on screen?"}
+    B -- yes --> C["2. OCR + Whisper"]
+    B -- no --> D["2. Whisper only"]
+    C --> E["3. Time lines to speech"]
     D --> E
-    E --> F["4. You: upload the .srt parts<br/>to ChatGPT, Gemini or Claude"]
-    F --> G["5. finish: burn the subtitles<br/>onto the video"]
+    E --> F["4. You: chatbot translates"]
+    F --> G["5. finish: burn subtitles"]
 ```
 
-### Offline: everything on your computer (`--qwen`)
+### Offline option (`--qwen`)
 
-No chatbot, no internet needed after the video is downloaded. A free local AI (Qwen, run by [Ollama](https://ollama.com)) translates on your own computer instead. It's slower and makes more mistakes than the chatbots, and it needs a 9 GB download and 16 GB of RAM or more.
-
-```mermaid
-flowchart TD
-    A["1. Get the video<br/>link, file or folder"] --> B{"Chinese subtitles<br/>on screen?"}
-    B -- yes --> C["2a. Read + listen<br/>OCR + Whisper"]
-    B -- no --> D["2b. Listen only<br/>Whisper"]
-    C --> E["3. Time each line to the speech"]
-    D --> E
-    E --> F["4. Qwen translates<br/>on your computer"]
-    F --> G["Qwen checks its own work<br/>names, meaning, he/she"]
-    G -- "--skip-polish" --> I["5. Burn the subtitles<br/>onto the video"]
-    G -. "optional: polish with a chatbot" .-> H["Upload the .srt parts<br/>to ChatGPT, Gemini or Claude"]
-    H -.-> I
-```
-
-```bash
-brew install ollama && brew services start ollama && ollama pull qwen2.5:14b   # once
-python3 anysub.py "https://www.youtube.com/watch?v=..." --show "My Show" --qwen --skip-polish
-```
-
-Leave out `--skip-polish` to stop at YOUR TURN anyway: the chatbot then fixes Qwen's lines instead of starting from nothing. Any other Ollama model works too: set `"model"` in the show's profile.
+A free local AI (Qwen, run by [Ollama](https://ollama.com)) can translate on your computer instead, with no chatbot. It's slower, makes more mistakes, and needs a 9 GB download and 16 GB of RAM. See [Offline with Qwen](docs/GUIDE.md#offline-with-qwen).
 
 ### Good to know
 
 - **Timing follows the voices.** Subtitles appear when people actually speak. The Chinese on screen is used only to get the meaning right.
 - **Chinese subtitles get covered.** When the video has burned-in Chinese, a navy bar hides it under your subtitles. Videos without it get plain white text and no box.
 - **Each language comes straight from the source.** Vietnamese is never translated from English, so one language's mistakes don't copy into another.
-- **Messages speak your language.** If your computer is set to Vietnamese, the Terminal messages are in Vietnamese.
+- **Messages speak your language.** If your computer is set to Vietnamese, the main Terminal messages (YOUR TURN, the chatbot steps, finish) are in Vietnamese.
 
-## Install (macOS, Apple chip)
+## Before you start
 
-You need Python 3.10+ and [Homebrew](https://brew.sh).
+You need:
+
+- **A Mac with an Apple chip.** To check: click the Apple menu (the apple in the top-left corner) → **About This Mac**. The **Chip** line should say *Apple M1*, *M2*, or newer. On Windows, see [Windows](#windows) below.
+- About **5 GB of free space** and an internet connection.
+- A free account on **ChatGPT** (chatgpt.com), **Gemini** (gemini.google.com) or **Claude** (claude.ai).
+
+New to Terminal? Read [How to use Terminal](docs/GUIDE.md#how-to-use-terminal) first (1 minute).
+
+## Install (one time, about 15 minutes)
+
+**1. Install Homebrew** (a free tool that installs the other tools) [Source: [brew.sh](https://brew.sh)]:
 
 ```bash
-brew install ffmpeg
-python3 -m pip install --user --break-system-packages \
-  "yt-dlp[default,curl-cffi]" ocrmac mlx-whisper requests pypinyin rapidocr_onnxruntime
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-Then download this repository (green **Code** button → **Download ZIP**), unzip it, and open Terminal in that folder.
+Press **Return** when it asks, and type your password. It may also install Apple's "Command Line Tools". This can take 10 minutes.
 
-**Windows:** see [Windows and Linux](docs/GUIDE.md#windows-and-linux) in the full guide, or the short Vietnamese guide `docs/Hướng dẫn làm phụ đề (Windows).pdf`. Windows support has not been tested on a real PC yet.
-
-## Use it
+**2. Turn Homebrew on.** Run these two lines (one after the other):
 
 ```bash
-# A Bilibili episode (add --browser chrome for 1080p, logged in to bilibili.com)
-python3 anysub.py "https://www.bilibili.com/video/BV.../?p=3" --show "My Show" --browser chrome
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+```
 
-# A YouTube video or playlist, or a link from almost any other site
+```bash
+eval "$(/opt/homebrew/bin/brew shellenv)"
+```
+
+**3. Install FFmpeg (for video) and Python:**
+
+```bash
+brew install ffmpeg python
+```
+
+**4. Install the Python parts:**
+
+```bash
+python3 -m pip install --user --break-system-packages "yt-dlp[default,curl-cffi]" ocrmac mlx-whisper requests pypinyin rapidocr_onnxruntime
+```
+
+**5. Download TransScript:**
+
+1. At the top of this page, click the green **Code** button → **Download ZIP**.
+2. Open **Finder** → **Downloads**. Double-click `TransScript-main.zip` to unzip it. (If you see a `TransScript-main` folder already, your browser unzipped it for you.)
+3. Click the new folder `TransScript-main` once, press **Return**, type `subtitles`, press **Return**. It is now named `subtitles`.
+
+**6. Check that it works:**
+
+```bash
+cd ~/Downloads/subtitles
+```
+
+```bash
+python3 anysub.py --help
+```
+
+You should see a long help text. If you see `No such file or directory`, check step 5.
+
+### Windows
+
+See the short Vietnamese guide `docs/Hướng dẫn làm phụ đề (Windows).pdf`, or [Windows and Linux](docs/GUIDE.md#windows-and-linux) in the full guide. Windows has not been tested on a real PC yet.
+
+## Make subtitles (every time)
+
+**1. Open Terminal and go to the TransScript folder.** Do this every time you open a new Terminal window:
+
+```bash
+cd ~/Downloads/subtitles
+```
+
+**2. Start the tool.** Pick the line that matches your video. Replace the link and `My Show` with your own. **Keep the quote marks.** Use a simple show name without accents, like `My Show`.
+
+```bash
 python3 anysub.py "https://www.youtube.com/watch?v=..." --show "My Show"
-
-# A file or a whole folder on your computer
-python3 anysub.py ~/Desktop/"Screen Recording.mov" --show "My Clip"
-python3 anysub.py ~/Movies/clips/ --show "My Clips"
 ```
 
-The run stops with **YOUR TURN**. In `~/Subfiles/My Show - Subtitle Files/Polish/`:
+- **YouTube, Bilibili or another site:** copy the link from your browser's address bar and paste it between the quote marks.
+- **Bilibili in 1080p:** be logged in to bilibili.com in Chrome and add `--browser chrome` at the end. If your Mac asks to use "Chrome Safe Storage", type your password and click **Always Allow**.
+- **A video file on your Mac:** type `python3 anysub.py ` (with a space at the end), drag the video from Finder into the Terminal window, then type ` --show "My Show"` and press **Return**.
+- **A folder of videos:** same as a file, but drag the folder. The videos become episodes 1, 2, 3… in name order.
 
-1. Upload `part 1.srt` to ChatGPT, Gemini or Claude, and paste the text of `message.txt`.
-2. Copy the reply into `answers.txt`. Do the same for each part, each reply below the last.
-3. Finish:
+**3. Wait.** Messages scroll by. A short video takes a few minutes. The tool is done with its part when it shows **YOUR TURN**. Leave Terminal open.
+
+**4. Open the files for the chatbot:**
+
+```bash
+open ~/Subfiles
+```
+
+In the window that opens, go to `My Show - Subtitle Files` → `Polish`. You will see files like:
+
+- `My Show EP01 VI part 1.srt` (and `part 2.srt`, … for long videos)
+- `My Show EP01 VI message.txt` (the instructions for the chatbot)
+- `My Show EP01 VI answers.txt` (empty, for you to fill)
+
+**5. Let the chatbot translate.** For each `part` file:
+
+1. Open ChatGPT, Gemini or Claude in your browser and start a new chat.
+2. Attach the `part 1.srt` file: click the **+** or 📎 button in the chat box, or drag the file into it.
+3. Double-click `message.txt` to open it. Press **⌘ + A**, then **⌘ + C** to copy all of it. Paste it in the chat box (**⌘ + V**) and send.
+4. If the reply stops in the middle, type `continue` and send.
+5. Copy the whole reply (use the copy button under it). Double-click `answers.txt`, click at the very end, paste with **⌘ + V**, and save with **⌘ + S**.
+6. Do the same for `part 2.srt`, and so on. Paste each new reply **below** the last one in the same `answers.txt`.
+
+If the chatbot gives you a file instead of text, download it, rename it `My Show EP01 VI answers 2.srt` (your show name and episode), and put it in the same `Polish` folder.
+
+Do every part file. If you run out of free messages, use another chatbot for the rest.
+
+Only upload the `.srt` files. Never upload a `.ass` file.
+
+**6. Finish.** Go back to Terminal. The **YOUR TURN** message shows the exact command in its step 3. Copy it and run it. It looks like this:
 
 ```bash
 python3 anysub.py finish 1 --show "My Show"
 ```
 
-Your video is in `~/Subfiles/My Show - Vietnamese Sub/`.
+The `1` is the episode number. Every line needs an answer. Lines the chatbot didn't answer stay in the original language (such as Japanese or Chinese). Answers that look wrong are skipped.
 
-Upload only the `.srt` files, never the `.ass` file. Lines the chatbot didn't answer keep their current text, and answers that look wrong are skipped.
+**7. Watch your video:**
+
+```bash
+open ~/Subfiles/"My Show - Vietnamese Sub"
+```
+
+Double-click the video in that folder.
+
+Stuck? See [If something goes wrong](docs/GUIDE.md#if-something-goes-wrong).
 
 ## Handy options
 
+Add these at the end of the command in step 2, with a space before each.
+
 | Option | What it does |
 |---|---|
-| `--lang en` / `en,vi` | English subtitles, or both (Vietnamese is the default) |
+| `--lang en` / `en,vi` | English subtitles, or both (Vietnamese is the default; you upload a set of parts for each language) |
 | `--mode audio` | Listen only, skip looking for Chinese on screen |
 | `--cast "https://mydramalist.com/..."` | Read the show's character names once, so they're spelled right |
 | `--browser chrome` | Use your browser login (Bilibili 1080p, members-only videos) |
 | `--force` | Redo an episode that's already done |
 | `--ui vi` / `en` | Language of the Terminal messages (default: your computer's) |
 | `--qwen` | Translate on your computer first with Qwen through Ollama (optional, offline, slower) |
+| `--skip-polish` | No chatbot step: Qwen translates and the video is made right away. Needs the Qwen setup (see [Offline option](#offline-option---qwen)). |
 
 Every option, the show profile, one-step-at-a-time commands and troubleshooting are in the **[full guide](docs/GUIDE.md)**.
-
-## Files
-
-| File | What it does |
-|---|---|
-| `anysub.py` | The only file you run: options, steps, burning the subtitles |
-| `source.py` | Step 1: downloads links (Bilibili, YouTube, other sites) and imports files and folders |
-| `extract.py` | Step 2: reads burned-in Chinese (OCR) and listens to the audio (Whisper) |
-| `translate.py` | Step 3: times the lines, prepares the chatbot files, reads the answers back |
-| `docs/GUIDE.md` | The full guide |
-
-Keep the four `.py` files in the same folder.
 
 ## Known limits
 
@@ -132,6 +190,10 @@ Keep the four `.py` files in the same folder.
 - Whisper writes names by sound, so it can misspell them. `--cast` with the MyDramaList link fixes most of this.
 - Not yet tested on a real Windows PC.
 - Sites with copy protection (Netflix and other paid streaming) can't be downloaded.
+
+## License
+
+[MIT](LICENSE). The license covers this code only, not the videos you make with it.
 
 ## Built with
 

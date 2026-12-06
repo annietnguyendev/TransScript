@@ -2,7 +2,7 @@
 extract.py - step 2: turn the video into source subtitles. Used by anysub.py (you don't run this file).
 
   OCR      read the burned-in Chinese subs -> _Work/<Show> EPNN ZH ocr.srt
-           (Apple Vision on a Mac, RapidOCR on Windows/Linux, 2 frames a second, bottom + top of the picture)
+           (Apple Vision on a Mac, RapidOCR on Windows/Linux, 4 frames a second ("ocr_fps"), bottom + top of the picture)
   Whisper  transcript of the spoken audio with word timing -> <Show> EPNN JA (whisper).srt
            (mlx-whisper on a Mac, faster-whisper elsewhere; any language, "auto" detects it)
   has_subs quick check: does a video have burned-in Chinese subs?
