@@ -37,49 +37,154 @@ A free local AI (Qwen, run by [Ollama](https://ollama.com)) can translate on you
 - **Each language comes straight from the source.** Vietnamese is never translated from English, so one language's mistakes don't copy into another.
 - **Messages speak your language.** If your computer is set to Vietnamese, the Terminal messages are in Vietnamese.
 
-## Install (macOS, Apple chip)
+## Before you start
 
-You need Python 3.10+ and [Homebrew](https://brew.sh).
+You need:
+
+- **A Mac with an Apple chip.** To check: click the Apple menu  (top left) → **About This Mac**. The **Chip** line should say *Apple M1*, *M2*, or newer. On Windows, see [Windows](#windows) below.
+- About **5 GB of free space** and an internet connection.
+- A free account on **ChatGPT** (chatgpt.com), **Gemini** (gemini.google.com) or **Claude** (claude.ai).
+
+### How to use Terminal (read this once)
+
+Terminal is a Mac app where you type commands. Every gray box below is a command.
+
+1. **Open Terminal:** press **Command (⌘) + Space**, type `Terminal`, press **Return**.
+2. **Run a command:** click the copy button on a gray box, click inside Terminal, press **⌘ + V** to paste, then press **Return**.
+3. **Wait** until the last line in Terminal ends in `%` again. Then run the next command.
+4. **Password:** when Terminal asks for a password, type your Mac login password. **Nothing shows while you type. That is normal.** Press **Return**.
+5. **Stop a command:** press **Control + C**.
+
+## Install (one time, about 15 minutes)
+
+**1. Install Homebrew** (a free tool that installs the other tools) [Source: [brew.sh](https://brew.sh)]:
 
 ```bash
-brew install ffmpeg
-python3 -m pip install --user --break-system-packages \
-  "yt-dlp[default,curl-cffi]" ocrmac mlx-whisper requests pypinyin rapidocr_onnxruntime
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-Then download this repository (green **Code** button → **Download ZIP**), unzip it, rename the folder to `subtitles`, move it to Downloads, and open Terminal there (`cd ~/Downloads/subtitles`). Keep the four `.py` files together in that folder.
+Press **Return** when it asks, and type your password. It may also install Apple's "Command Line Tools". This can take 10 minutes.
 
-**Windows:** see [Windows and Linux](docs/GUIDE.md#windows-and-linux) in the full guide, or the short Vietnamese guide `docs/Hướng dẫn làm phụ đề (Windows).pdf`. Windows support has not been tested on a real PC yet.
-
-## Use it
+**2. Turn Homebrew on.** Run these two lines (one after the other):
 
 ```bash
-# A Bilibili episode (add --browser chrome for 1080p, logged in to bilibili.com)
-python3 anysub.py "https://www.bilibili.com/video/BV.../?p=3" --show "My Show" --browser chrome
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+```
 
-# A YouTube video or playlist, or a link from almost any other site
+```bash
+eval "$(/opt/homebrew/bin/brew shellenv)"
+```
+
+**3. Install FFmpeg (for video) and Python:**
+
+```bash
+brew install ffmpeg python
+```
+
+**4. Install the Python parts:**
+
+```bash
+python3 -m pip install --user --break-system-packages "yt-dlp[default,curl-cffi]" ocrmac mlx-whisper requests pypinyin rapidocr_onnxruntime
+```
+
+**5. Download TransScript:**
+
+1. At the top of this page, click the green **Code** button → **Download ZIP**.
+2. Open **Finder** → **Downloads**. Double-click `TransScript-main.zip` to unzip it.
+3. Click the new folder `TransScript-main` once, press **Return**, type `subtitles`, press **Return**. It is now named `subtitles`.
+
+**6. Check that it works:**
+
+```bash
+cd ~/Downloads/subtitles
+```
+
+```bash
+python3 anysub.py --help
+```
+
+You should see a long help text. If you see `No such file or directory`, check step 5.
+
+### Windows
+
+See the short Vietnamese guide `docs/Hướng dẫn làm phụ đề (Windows).pdf`, or [Windows and Linux](docs/GUIDE.md#windows-and-linux) in the full guide. Windows has not been tested on a real PC yet.
+
+## Make subtitles (every time)
+
+**1. Open Terminal and go to the TransScript folder.** Do this every time you open a new Terminal window:
+
+```bash
+cd ~/Downloads/subtitles
+```
+
+**2. Start the tool.** Pick the line that matches your video. Replace the link and `My Show` with your own. **Keep the quote marks.** Use a simple show name without accents, like `My Show`.
+
+```bash
 python3 anysub.py "https://www.youtube.com/watch?v=..." --show "My Show"
-
-# A file or a whole folder on your computer
-python3 anysub.py ~/Desktop/"Screen Recording.mov" --show "My Clip"
-python3 anysub.py ~/Movies/clips/ --show "My Clips"
 ```
 
-The run stops with **YOUR TURN**. In `~/Subfiles/My Show - Subtitle Files/Polish/`:
+- **YouTube, Bilibili or another site:** copy the link from your browser's address bar and paste it between the quote marks.
+- **Bilibili in 1080p:** be logged in to bilibili.com in Chrome and add `--browser chrome` at the end. If your Mac asks to use "Chrome Safe Storage", type your password and click **Always Allow**.
+- **A video file on your Mac:** type `python3 anysub.py ` (with a space at the end), drag the video from Finder into the Terminal window, then type ` --show "My Show"` and press **Return**.
+- **A folder of videos:** same as a file, but drag the folder. The videos become episodes 1, 2, 3… in name order.
 
-1. Upload `part 1.srt` to ChatGPT, Gemini or Claude, and paste the text of `message.txt`.
-2. Copy the reply into `answers.txt`. Do the same for each part, each reply below the last.
-3. Finish:
+**3. Wait.** Messages scroll by. A short video takes a few minutes. The tool is done with its part when it shows **YOUR TURN**. Leave Terminal open.
+
+**4. Open the files for the chatbot:**
+
+```bash
+open ~/Subfiles
+```
+
+In the window that opens, go to `My Show - Subtitle Files` → `Polish`. You will see files like:
+
+- `My Show EP01 VI part 1.srt` (and `part 2.srt`, … for long videos)
+- `My Show EP01 VI message.txt` (the instructions for the chatbot)
+- `My Show EP01 VI answers.txt` (empty, for you to fill)
+
+**5. Let the chatbot translate.** For each `part` file:
+
+1. Open ChatGPT, Gemini or Claude in your browser and start a new chat.
+2. Attach the `part 1.srt` file: click the **+** or 📎 button in the chat box, or drag the file into it.
+3. Double-click `message.txt` to open it. Press **⌘ + A**, then **⌘ + C** to copy all of it. Paste it in the chat box (**⌘ + V**) and send.
+4. If the reply stops in the middle, type `continue` and send.
+5. Copy the whole reply (use the copy button under it). Double-click `answers.txt`, click at the very end, paste with **⌘ + V**, and save with **⌘ + S**.
+6. Do the same for `part 2.srt`, and so on. Paste each new reply **below** the last one in the same `answers.txt`.
+
+If the chatbot gives you a file instead of text, download it, rename it `My Show EP01 VI answers 2.srt` (your show name and episode), and put it in the same `Polish` folder.
+
+Only upload the `.srt` files. Never upload a `.ass` file.
+
+**6. Finish.** Go back to Terminal. The **YOUR TURN** message shows the exact command in its step 3. Copy it and run it. It looks like this:
 
 ```bash
 python3 anysub.py finish 1 --show "My Show"
 ```
 
-Your video is in `~/Subfiles/My Show - Vietnamese Sub/`.
+The `1` is the episode number. Lines the chatbot didn't answer keep their text. Answers that look wrong are skipped.
 
-Upload only the `.srt` files, never the `.ass` file. Lines the chatbot didn't answer keep their current text, and answers that look wrong are skipped.
+**7. Watch your video:**
+
+```bash
+open ~/Subfiles/"My Show - Vietnamese Sub"
+```
+
+Double-click the video in that folder.
+
+### If something goes wrong
+
+| You see | Do this |
+|---|---|
+| `command not found: brew` | Do Install step 2 again, then close Terminal and open it again. |
+| `No module named ...` | Do Install step 4 again. |
+| `can't open file ... anysub.py` | Run `cd ~/Downloads/subtitles` first (Make subtitles step 1). |
+| `More than one show` | Add `--show "My Show"` to the end of the command. |
+| `[WAITING] … no chat-AI answers yet` | `answers.txt` is empty or not saved. Do step 5, then run the finish command again. |
+| Anything else | See [Troubleshooting](docs/GUIDE.md#troubleshooting) in the full guide. |
 
 ## Handy options
+
+Add these at the end of the command in step 2, with a space before each.
 
 | Option | What it does |
 |---|---|
