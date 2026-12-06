@@ -2,7 +2,7 @@
 
 **Burned-in subtitles for any video, in Vietnamese (or English, or any language), for free.**
 
-Give anysub a Bilibili or YouTube link, a link from almost any video site, a screen recording, or a whole folder of clips. It listens to the audio, reads any Chinese subtitles already on screen, times every line to the speech, and gets the lines ready for a free chatbot (ChatGPT, Gemini or Claude) to translate. Then it burns the finished subtitles onto the video.
+Give TransScript a Bilibili or YouTube link, a link from almost any video site, a screen recording, or a whole folder of clips. It listens to the audio, reads any Chinese subtitles already on screen, times every line to the speech, and gets the lines ready for a free chatbot (ChatGPT, Gemini or Claude) to translate. Then it burns the finished subtitles onto the video.
 
 - **Free.** No paid API and no API keys. The free plan of any of those chatbots is enough.
 - **Runs on your computer.** Downloading, listening, reading and burning all happen locally.
@@ -17,13 +17,13 @@ Give anysub a Bilibili or YouTube link, a link from almost any video site, a scr
 
 ```mermaid
 flowchart TD
-    A["1. Get the video<br/>link, file or folder"] --> B{"Chinese subtitles<br/>on screen?"}
-    B -- yes --> C["2a. Read + listen<br/>OCR reads the Chinese<br/>Whisper hears the voices"]
-    B -- no --> D["2b. Listen only<br/>Whisper hears the voices"]
-    C --> E["3. Time each line to the speech<br/>+ character names from MyDramaList"]
+    A["1. Get the video"] --> B{"Chinese subs<br/>on screen?"}
+    B -- yes --> C["2. OCR + Whisper"]
+    B -- no --> D["2. Whisper only"]
+    C --> E["3. Time lines to speech"]
     D --> E
-    E --> F["4. You: upload the .srt parts<br/>to ChatGPT, Gemini or Claude"]
-    F --> G["5. finish: burn the subtitles<br/>onto the video"]
+    E --> F["4. You: chatbot translates"]
+    F --> G["5. finish: burn subtitles"]
 ```
 
 ### Offline: everything on your computer (`--qwen`)
@@ -32,21 +32,20 @@ No chatbot, no internet needed after the video is downloaded. A free local AI (Q
 
 ```mermaid
 flowchart TD
-    A["1. Get the video<br/>link, file or folder"] --> B{"Chinese subtitles<br/>on screen?"}
-    B -- yes --> C["2a. Read + listen<br/>OCR + Whisper"]
-    B -- no --> D["2b. Listen only<br/>Whisper"]
-    C --> E["3. Time each line to the speech"]
+    A["1. Get the video"] --> B{"Chinese subs<br/>on screen?"}
+    B -- yes --> C["2. OCR + Whisper"]
+    B -- no --> D["2. Whisper only"]
+    C --> E["3. Time lines to speech"]
     D --> E
-    E --> F["4. Qwen translates<br/>on your computer"]
-    F --> G["Qwen checks its own work<br/>names, meaning, he/she"]
-    G -- "--skip-polish" --> I["5. Burn the subtitles<br/>onto the video"]
-    G -. "optional: polish with a chatbot" .-> H["Upload the .srt parts<br/>to ChatGPT, Gemini or Claude"]
-    H -.-> I
+    E --> F["4. Qwen translates<br/>and checks itself"]
+    F -- "--skip-polish" --> G["5. finish: burn subtitles"]
+    F -. "optional" .-> H["You: chatbot polishes"]
+    H -.-> G
 ```
 
 ```bash
 brew install ollama && brew services start ollama && ollama pull qwen2.5:14b   # once
-python3 anysub.py "https://www.youtube.com/watch?v=..." --show "My Show" --qwen --skip-polish
+python3 anysub.py "https://www.youtube.com/watch?v=..." --show "My Show" --qwen --skip-polish   # no chatbot step
 ```
 
 Leave out `--skip-polish` to stop at YOUR TURN anyway: the chatbot then fixes Qwen's lines instead of starting from nothing. Any other Ollama model works too: set `"model"` in the show's profile.
@@ -68,7 +67,7 @@ python3 -m pip install --user --break-system-packages \
   "yt-dlp[default,curl-cffi]" ocrmac mlx-whisper requests pypinyin rapidocr_onnxruntime
 ```
 
-Then download this repository (green **Code** button → **Download ZIP**), unzip it, and open Terminal in that folder.
+Then download this repository (green **Code** button → **Download ZIP**), unzip it, rename the folder to `subtitles`, move it to Downloads, and open Terminal there (`cd ~/Downloads/subtitles`).
 
 **Windows:** see [Windows and Linux](docs/GUIDE.md#windows-and-linux) in the full guide, or the short Vietnamese guide `docs/Hướng dẫn làm phụ đề (Windows).pdf`. Windows support has not been tested on a real PC yet.
 
@@ -111,6 +110,7 @@ Upload only the `.srt` files, never the `.ass` file. Lines the chatbot didn't an
 | `--force` | Redo an episode that's already done |
 | `--ui vi` / `en` | Language of the Terminal messages (default: your computer's) |
 | `--qwen` | Translate on your computer first with Qwen through Ollama (optional, offline, slower) |
+| `--skip-polish` | With `--qwen`: no chatbot step, burn Qwen's version right away |
 
 Every option, the show profile, one-step-at-a-time commands and troubleshooting are in the **[full guide](docs/GUIDE.md)**.
 
@@ -123,8 +123,9 @@ Every option, the show profile, one-step-at-a-time commands and troubleshooting 
 | `extract.py` | Step 2: reads burned-in Chinese (OCR) and listens to the audio (Whisper) |
 | `translate.py` | Step 3: times the lines, prepares the chatbot files, reads the answers back |
 | `docs/GUIDE.md` | The full guide |
+| `docs/Hướng dẫn làm phụ đề (Windows).pdf` | Short Windows guide in Vietnamese |
 
-Keep the four `.py` files in the same folder.
+Keep the four `.py` files in the same folder. TransScript is the project; `anysub.py` is the command you run.
 
 ## Known limits
 

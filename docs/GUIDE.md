@@ -1,6 +1,6 @@
-# anysub — full guide
+# TransScript — full guide
 
-The short version is in the [README](../README.md). This page has every option, the show profile, Windows/Linux setup and troubleshooting.
+The short version is in the [README](../README.md). This page has every option, the show profile, Windows/Linux setup and troubleshooting. TransScript is the project; `anysub.py` is the command you run.
 
 Give it **any video**: a Bilibili link, a YouTube link (or any of the ~1,800 sites yt-dlp supports), a screen recording, a clip you cut, or a whole folder of videos. It makes **Vietnamese** subtitles by default (or English, or both, or another language) and burns them onto the video. The original audio is kept.
 
@@ -51,6 +51,8 @@ python3 -m pip install --user --break-system-packages \
 # 3. (Optional) second OCR reader for lines Apple's OCR misses
 python3 -m pip install --user --break-system-packages rapidocr_onnxruntime
 
+# (Steps 2 and 3 together are the same as the one install line in the README.)
+
 # 4. Make user-installed commands work (one time only)
 echo "export PATH=\"$(python3 -m site --user-base)/bin:\$PATH\"" >> ~/.zshrc
 source ~/.zshrc
@@ -76,8 +78,10 @@ ollama pull qwen2.5:14b     # ~9 GB; needs 16 GB RAM or more
 
 ## Quick start
 
+Download the repository (green **Code** button → **Download ZIP**), unzip it, rename the folder to `subtitles`, and move it to Downloads. Then:
+
 ```bash
-cd ~/Downloads/subtitles
+cd ~/Downloads/subtitles     # the folder with anysub.py
 ```
 
 ```bash
@@ -120,12 +124,14 @@ open ~/Subfiles/"My Show - Vietnamese Sub"/"My Show EP01 (VI sub).mp4"
 | `--mode ocr` | Always read the Chinese, skip the quick check. | |
 | `--qwen` | Qwen (Ollama) translates first on your computer. Offline, slower. Needs the optional Qwen setup in Install. | off |
 | `--no-check` | With `--qwen`: skip Qwen's check pass (about 2× faster, more mistakes). | check is on |
+| `--skip-polish` | With `--qwen`: no chatbot step, burn Qwen's version right away. | stop at YOUR TURN |
 | `--force` | Redo episodes that are already done. | |
 | `--ep 12` | Episode number for one link/file (first number for a folder). | next free number |
 | `--quality 720` | Max download height: `480`, `720`, `1080`. | `1080` |
 | `--browser chrome` | Use your browser login (`chrome`, `safari`, `firefox`). Needed for Bilibili 1080p and members-only videos. | |
 | `--ui vi` / `en` | Language of the messages in Terminal. | your computer's language |
 | `--cast LINK` | MyDramaList link of the show. Reads the character names once and saves them in the show profile. | |
+| `--list FILE` | Text file: one link or file path per line, optional episode number after it. | |
 
 Episodes: `5`, `2-10`, `1,3,7`, or `all` (every downloaded episode).
 
@@ -141,16 +147,18 @@ python3 anysub.py detect 3 --show "X"                       #    burned-in Chine
 python3 anysub.py ocr 3 --show "X"                          # 2. read the Chinese      (--force to redo)
 python3 anysub.py whisper 3 --show "X"                      # 2. listen to the audio   (--force to redo)
 python3 anysub.py gaps 3 --show "X"                         # 2. look again where people talk but no Chinese was read
-python3 anysub.py translate 3 --show "X" --lang vi          # 3. Qwen translate + check, no burn (needs --qwen setup)
+python3 anysub.py translate 3 --show "X" --lang vi          # 3. Qwen translate + check, no burn (needs the Qwen setup)
+python3 anysub.py polish 3 --show "X" --lang vi             # 4. make the chatbot files again (part N.srt, message.txt)
+python3 anysub.py finish 3 --show "X" --lang vi             # 5. put the chatbot answers in and burn
 python3 anysub.py fix 3 --show "X" --lang vi                #    apply profile "fixes", re-burn if anything changed
-python3 anysub.py burn 3 --show "X" --lang vi               # 4. burn again (e.g. after editing the .ass by hand)
+python3 anysub.py burn 3 --show "X" --lang vi               # 5. burn again (an edited .srt or .ass is picked up)
 ```
 
 What to re-run after a change:
 
 | You changed… | Run |
 |---|---|
-| The `.ass` file by hand | `burn N` |
+| The `.srt` or `.ass` file by hand | `burn N` |
 | `fixes` in the profile | `fix N` |
 | `names`, `notes`, `safe_fixes`, `title`, `model` | `translate N`, then `fix N` (or just `N --force` for everything) |
 | OCR settings (`ocr_*`) | `ocr N --force`, then `translate N`, then `burn N` |
@@ -174,8 +182,8 @@ python3 anysub.py finish 3 --show "My Show"     # puts the good answers in (only
 ```
 
 - Subtitles without an answer keep their current text; answers that look wrong are skipped and listed.
-- No chatbot at all: add `--qwen --skip-polish` (needs the optional Qwen setup).
-- The chatbot translates everything from what was said and the Chinese (this is the default). To have Qwen translate first on your computer, add `--qwen` (needs the optional Qwen setup in Install).
+- By default the chatbot translates everything, from what was said and the Chinese.
+- To have Qwen translate first on your computer, add `--qwen`. No chatbot at all: `--qwen --skip-polish`. Both need the optional Qwen setup in Install.
 - **Weak computer (8 GB RAM):** works as is. If Whisper is slow, use a smaller one: `SUBFILES_WHISPER=small`.
 
 ---
@@ -213,6 +221,7 @@ Running the same file, folder or link again **skips** what is already done (`_Wo
 | `whisper` | `"turbo"` (fast) or `"large-v3"` (a little more accurate, much slower) | `"turbo"` |
 | `cast_link` | MyDramaList link (`--cast` fills it in) | `""` |
 | `check` | With Qwen: AI check pass on/off | `true` |
+| `polish` | Stop at YOUR TURN for the chatbot step (`false` = same as `--skip-polish`) | `true` |
 | `timing` | `"audio"`: lines appear when people speak, Chinese only helps the meaning. `"chinese"`: lines follow the Chinese captions (old way) | `"audio"` |
 | `cover_chinese` | Navy bar over the burned-in Chinese whenever it is on screen | `true` |
 | `ocr_fps` | Frames read per second. Higher = fewer missed short lines, slower | `4` |
@@ -246,7 +255,7 @@ python3 anysub.py --show "My Show" --cast "https://mydramalist.com/12345-my-show
 ```
 
 1. The tool opens the show's **Cast** page and saves every character name in `_Work/<Show> profile.json`.
-2. From then on, every translation (Qwen and the step 5 chatbot message) gets the list: *"Characters in this show, spelled the right way: …"*.
+2. From then on, every translation (Qwen and the step 4 chatbot message) gets the list: *"Characters in this show, spelled the right way: …"*.
 3. Chinese names in the subtitles are matched to the list by sound (林婉清 → Lin Wan Qing). This needs `pypinyin` (in the install line).
 4. Your own `names` in the profile always win.
 5. If MyDramaList can't be read (site changed or blocked), the run just goes on without it.
@@ -295,7 +304,7 @@ The scripts pick the right tools by themselves:
 
 ### Windows — Option A: WSL2 (recommended)
 
-WSL2 runs Ubuntu inside Windows. Then every command in this README works as written, using the Linux column below.
+WSL2 runs Ubuntu inside Windows. Then every command in this guide works as written, using the Linux column below.
 
 1. Open **PowerShell as Administrator**. Run:
 
@@ -311,11 +320,11 @@ sudo apt update && sudo apt install -y ffmpeg python3-pip git
 # optional, only for --qwen:  curl -fsSL https://ollama.com/install.sh | sh && ollama pull qwen2.5:14b
 python3 -m pip install --user --break-system-packages \
   "yt-dlp[default,curl-cffi]" rapidocr_onnxruntime faster-whisper requests pypinyin
-cd ~/anysub        # the folder with anysub.py
+cd ~/subtitles     # the folder with anysub.py
 mkdir -p ~/Subfiles
 ```
 
-4. Use `--browser firefox` in Step 1 (see the Chrome note below).
+4. Use `--browser firefox` when downloading (see the Chrome note below).
 5. Your videos are in `\\wsl$\Ubuntu\home\<you>\Subfiles` in File Explorer.
 
 ### Windows — Option B: native (PowerShell)
@@ -331,7 +340,7 @@ winget install Python.Python.3.12 Gyan.FFmpeg Git.Git
 
 ```powershell
 py -m pip install "yt-dlp[default,curl-cffi]" rapidocr_onnxruntime faster-whisper requests pypinyin
-cd $HOME\anysub   # the folder with anysub.py
+cd $HOME\Downloads\subtitles   # the folder with anysub.py
 mkdir $HOME\Subfiles
 ```
 
